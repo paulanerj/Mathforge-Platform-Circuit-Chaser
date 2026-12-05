@@ -4,7 +4,7 @@
 - Historical owner-accepted CC2-45: 0a905c57e0f46c8165f036dd5e334731ed05a9ab (documented, not a new acceptance).
 - Qualified CC2-46C gameplay: b64092a17ae0cd82dab79fa541aecb767cae6cb2. Preservation branch points at that commit. GitHub commit objects are content-addressed; branch protection is not asserted.
 - Reference: b18445dcccf4878df8512f5c8e921de349be7df8, one documentation-only change above gameplay. PR #61 stays draft/unmerged.
-- CI run 44605112121: successful source-and-visible-game job, 25 source tests and 272 browser checks as documented. Artifact 14568468635: ZIP digest and expiry in baseline.json. Recover it before expiration. Metadata digest does not establish the inner HTML checksum.
+- CI run 44605112121: successful source-and-visible-game job, 25 source tests and 272 browser checks as documented. Artifact 14568468635: ZIP digest and expiry in baseline.json. Recover it before expiration. The downloaded archive digest was independently matched; both HTML entries are 637540 bytes with SHA-256 706ae90261f8fd37dd4ad063800c71596b980e6841475de19e2a236da5766827. All five archived JSON reports were parsed: 272/272 passed. ZIP CRC passed. Fifty screenshots retained.
 - Roll back by checking out the exact reference SHA in a fresh checkout, using Node 22 and npm ci, then npm run build. Open dist/cc2-30.html; do not use a stale deployment or promote any branch. Explicit ?cc246c=0 is the existing CC2-46B presentation opt-out.
 
 ## Observed dependency map (initial audit; no modules removed)
@@ -44,7 +44,9 @@ From a clean checkout of the Batch A branch, Node 22:
 7. Run five original browser scripts (46C,46B,46,45,44) as specified in original workflow.
 8. Archive evidence JSON, browser reports/screenshots and the generated HTML. Record actual SHA-256, Node/npm versions, workflow URL and verdict.
 
-Reproduction compares two builds in the same clean CI checkout with exact portable outputs removed between runs. It is not a claim of cross-OS, independent checkout or full Vite byte equality. The lockfile is protected and Node major follows existing CI; exact patch/toolchain is recorded, not yet pinned across runners. GitHub-hosted runner/browser can change. No physical-device acceptance or new deployment is part of Batch A.
+Reproduction compares two builds in the same clean CI checkout with exact portable outputs removed between runs. The two outputs must additionally match the independently recovered historical HTML SHA-256; a mismatch blocks qualification even if both builds agree. It is not a claim of cross-OS, independent checkout or full Vite byte equality. The lockfile is protected and Node major follows existing CI; exact patch/toolchain is recorded, not yet pinned across runners. GitHub-hosted runner/browser can change. No physical-device acceptance or new deployment is part of Batch A.
 
 ## Next transition
 FND-05+ may modify explicitly approved components on a different successor branch. Require a scoped change list and an independent comparison to the fixed reference; never disable protection by rewriting the baseline. Keep living creature mechanics experimental until math authorization, contact authority, source replay and owner acceptance are demonstrated.
+
+Local fresh browser execution was attempted against the recovered standalone via file URL and local HTTP; Chromium returned ERR_BLOCKED_BY_ADMINISTRATOR in this environment. This is a test environment blocker, not evidence of a game failure. Historical test results are verified archived evidence, not fresh browser execution.
