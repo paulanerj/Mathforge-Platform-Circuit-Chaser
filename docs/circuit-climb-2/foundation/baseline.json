@@ -1,0 +1,70 @@
+{
+  "schema": "mathforge.cc2.foundation.baseline/v1",
+  "recorded": "2026-12-05",
+  "repository": "paulanerj/Mathforge-Platform-Circuit-Chaser",
+  "qualifiedGameplaySha": "b64092a17ae0cd82dab79fa541aecb767cae6cb2",
+  "referenceSha": "b18445dcccf4878df8512f5c8e921de349be7df8",
+  "referencePR": 61,
+  "ownerAcceptedHistoricalSha": "0a905c57e0f46c8165f036dd5e334731ed05a9ab",
+  "ownerAcceptance": "pending for CC2-46C",
+  "preservationRef": "preservation/cc2-46c-qualified-20261205",
+  "ci": {
+    "runId": 44605112121,
+    "sourceTests": 25,
+    "browserChecks": {
+      "cc246c": 62,
+      "cc246b": 61,
+      "cc246": 47,
+      "cc245": 46,
+      "cc244": 56
+    },
+    "viewports": [
+      320,
+      390,
+      428,
+      768,
+      988
+    ],
+    "artifact": {
+      "id": 14568468635,
+      "archiveSha256": "9ab10f8da8f2c94dbb9d8f37d48dc68760b7313344afa6a5828730206351be54",
+      "expiresAt": "2027-02-17T20:05:49Z",
+      "digestScope": "ZIP archive, not inner HTML; GitHub metadata, not locally recomputed"
+    }
+  },
+  "build": {
+    "nodeMajor": 22,
+    "install": "npm ci",
+    "command": "npm run build",
+    "artifact": "dist/cc2-30.html",
+    "standalone": "cc2-standalone/CC2-16A-Pursuer-Integrity-Playable.html"
+  },
+  "protectedContracts": [
+    "Math/scoring and receipt authority",
+    "0.20 source contact multiplier",
+    "source ticks and pause",
+    "46px platform geometry and future numbered rows",
+    "3-up/1-down camera",
+    "source-motion-only squelches",
+    "truthful offscreen lens",
+    "cc246c=0 rollback"
+  ],
+  "blobFingerprints": {
+    "package.json": "0254925a3d43ce2ce7e10abd780f2ae35a625059",
+    "package-lock.json": "2563253fbe2187d6466a40e7303123aa924f56b0",
+    ".github/workflows/cc2-46c-molasses-choreography.yml": "be8114d95365ac0719588eb39d76c2ca90d7fb69",
+    "src/games/circuit-climb-2/devtools/buildPortable16A.mjs": "3e0f867008d14975845c4b357abce702c5d5d1a9",
+    "src/games/circuit-climb-2/devtools/publishCC227Preview.mjs": "02df0aef8e22edce11dd74f4b95882f74f7c6f8c",
+    "src/games/circuit-climb-2/devtools/cc2-02a.ts": "ad09e7ee8f0439e7aa2809bb2e26a0e2a477af55",
+    "src/games/circuit-climb-2/devtools/cc2-16a.html": "e052a41c98dfe9ec697aa7acec4eb5f5e38f2a70",
+    "src/games/circuit-climb-2/devtools/cc2-46b-molasses.js": "839093518dc4acd1402aab6ede3cb8856ea3d559",
+    "src/games/circuit-climb-2/devtools/cc2-46c-molasses-choreography.js": "9b9da2e72ec245f0945fa1d52b77f72c591308d9",
+    "src/games/circuit-climb-2/devtools/cc2-46c-molasses-browser.mjs": "8d90023f8370bd38946a4bdc87631e152eb77345"
+  },
+  "batchAAllowedAdditions": [
+    "docs/circuit-climb-2/foundation/baseline.json",
+    "docs/circuit-climb-2/foundation/BATCH-A.md",
+    "tools/cc2-foundation/verify.mjs",
+    ".github/workflows/cc2-foundation-batch-a.yml"
+  ]
+}
