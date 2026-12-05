@@ -80,6 +80,9 @@ function reproduce(){
   };
   const a=build(),b=build();
   equalArtifact(a,b);
+  // Historical bytes are a second, independent anti-drift reference. A toolchain
+  // mismatch is a review blocker, not grounds to silently replace the golden.
+  assert.equal(sha256(b),manifest.ci.artifact.portableHtmlSha256,'rebuild differs from qualified historical portable artifact');
   verify();
   const report={schema:'cc2-foundation-build/v1',head:git('rev-parse','HEAD'),node:process.version,artifact:path,bytes:b.length,sha256:sha256(b),builds:2,scope:'same-checkout portable HTML'};
   writeFileSync(join(out,'build-evidence.json'),JSON.stringify(report,null,2)+'\n');
