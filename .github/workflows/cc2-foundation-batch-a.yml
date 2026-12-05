@@ -1,0 +1,72 @@
+name: CC2 Foundation Batch A — preservation and repeatability
+on:
+  push:
+    branches:
+      - feature/cc2-foundation-batch-a-20261205
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cc2-foundation-a-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify preservation and self-test the drift gate
+        run: node tools/cc2-foundation/verify.mjs verify
+      - run: npm ci
+      - name: Preserve source mechanics and type contracts
+        run: |
+          npm run lint
+          npx vitest run src/games/circuit-climb-2/tests/molassesSmear46B.test.ts src/games/circuit-climb-2/tests/futureNumberedRows45.test.ts src/games/circuit-climb-2/tests/threeUpOneDownSpacing44.test.ts src/games/circuit-climb-2/tests/coreTransactions.test.ts
+      - name: Rebuild portable game twice and compare hashes
+        run: node tools/cc2-foundation/verify.mjs reproduce
+      - name: Actual CC2-46C source and presentation
+        run: node src/games/circuit-climb-2/devtools/cc2-46c-molasses-browser.mjs
+      - name: CC2-46B slowdown and wake
+        run: node src/games/circuit-climb-2/devtools/cc2-46b-molasses-browser.mjs
+      - name: CC2-46 plasma
+        run: node src/games/circuit-climb-2/devtools/cc2-46-plasma-browser.mjs
+      - name: CC2-45 platforms
+        run: node src/games/circuit-climb-2/devtools/cc2-45-unified-platforms-browser.mjs
+      - name: CC2-44 camera and spacing
+        run: node src/games/circuit-climb-2/devtools/cc2-44-three-one-browser.mjs
+      - name: Final protected tree verification
+        run: node tools/cc2-foundation/verify.mjs verify
+      - name: Retain successful rebuilt game and evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: cc2-foundation-a-qualified-playable-and-evidence
+          retention-days: 90
+          if-no-files-found: error
+          path: |
+            dist/cc2-30.html
+            cc2-standalone/CC2-16A-Pursuer-Integrity-Playable.html
+            cc2-foundation-evidence/
+            cc2-46c-evidence/
+            cc2-46b-evidence/
+            cc2-46-evidence/
+            cc2-45-evidence/
+            cc2-44-evidence/
+      - name: Preserve partial diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cc2-foundation-a-UNQUALIFIED-diagnostics
+          if-no-files-found: ignore
+          path: |
+            cc2-foundation-evidence/
+            cc2-46c-evidence/
+            cc2-46b-evidence/
+            cc2-46-evidence/
+            cc2-45-evidence/
+            cc2-44-evidence/
