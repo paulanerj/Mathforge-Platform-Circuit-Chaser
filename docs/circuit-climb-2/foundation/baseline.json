@@ -29,7 +29,22 @@
       "id": 14568468635,
       "archiveSha256": "9ab10f8da8f2c94dbb9d8f37d48dc68760b7313344afa6a5828730206351be54",
       "expiresAt": "2027-02-17T20:05:49Z",
-      "digestScope": "ZIP archive, not inner HTML; GitHub metadata, not locally recomputed"
+      "digestScope": "ZIP archive; independently recomputed from downloaded bytes and matched GitHub digest",
+      "verifiedEntries": {
+        "html": 2,
+        "png": 50,
+        "json": 5
+      },
+      "portableHtmlSha256": "706ae90261f8fd37dd4ad063800c71596b980e6841475de19e2a236da5766827",
+      "portableHtmlBytes": 637540,
+      "browserReportsAllPassed": true,
+      "browserReportSha256": {
+        "cc2-46c-evidence/browser-results.json": "b5557864833e79fc44caf717bd7781dc511efb6c8c0104cb134175b50e956412",
+        "cc2-46b-evidence/browser-results.json": "39213369552b7a4f62c9ae84c4ab6cd14439b6717d92163f2be42cee836b391a",
+        "cc2-46-evidence/browser-results.json": "380af4a9c71532707c6d051be5c142b134fda3a649efbf3b3d2cbe678f691ade",
+        "cc2-45-evidence/browser-results.json": "da95e4583f8baf844121d77153f60ffdc9b7cb284a450b3d89e7567f499a6794",
+        "cc2-44-evidence/browser-results.json": "1deaa51fb20160068222c7c7b6111817e8937adbc3fd7cfff7ed3cc3220683ac"
+      }
     }
   },
   "build": {
