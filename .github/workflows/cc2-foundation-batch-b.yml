@@ -1,0 +1,68 @@
+name: CC2 Foundation Batch B — reusable presentation runtime
+on:
+  push:
+    branches:
+      - feature/cc2-foundation-batch-b-20261206
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cc2-foundation-b-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Protected tree gate
+        run: node tools/cc2-foundation/verify-b.mjs
+      - run: npm ci
+      - name: Type contracts
+        run: npm run lint
+      - name: Batch B and inherited CC2 source tests
+        run: |
+          set -o pipefail
+          npx vitest run src/games/circuit-climb-2/tests src/games/circuit-climb-2/foundation/foundation.test.ts 2>&1 | tee cc2-foundation-b-evidence/source-tests.log
+      - name: Preserve exact playable bytes
+        run: |
+          npm run build
+          node tools/cc2-foundation/verify-b.mjs --built
+      - name: Package and exercise isolated lab
+        run: |
+          node tools/cc2-foundation/build-lab.mjs
+          node tools/cc2-foundation/lab-browser.mjs
+      - name: Real-game regressions
+        run: |
+          node src/games/circuit-climb-2/devtools/cc2-46c-molasses-browser.mjs
+          node src/games/circuit-climb-2/devtools/cc2-46b-molasses-browser.mjs
+          node src/games/circuit-climb-2/devtools/cc2-46-plasma-browser.mjs
+          node src/games/circuit-climb-2/devtools/cc2-45-unified-platforms-browser.mjs
+          node src/games/circuit-climb-2/devtools/cc2-44-three-one-browser.mjs
+      - name: Final protected tree and playable gate
+        run: node tools/cc2-foundation/verify-b.mjs --built
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cc2-foundation-b-qualified-lab-and-evidence
+          retention-days: 90
+          if-no-files-found: error
+          path: |
+            dist/cc2-30.html
+            cc2-foundation-b-evidence/
+            cc2-46c-evidence/
+            cc2-46b-evidence/
+            cc2-46-evidence/
+            cc2-45-evidence/
+            cc2-44-evidence/
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cc2-foundation-b-UNQUALIFIED-diagnostics
+          if-no-files-found: ignore
+          path: cc2-foundation-b-evidence/
